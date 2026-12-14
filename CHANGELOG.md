@@ -1,5 +1,13 @@
 # Cambios
 
+## 2.1.0 (14/12/2026)
+
+- En Historial y Métricas el botón para cargar gasto es redondo y va a la derecha, así no tapa el contenido.
+- Las categorías ya no se cortan con la letra grande de Android.
+- Métricas sin gastos muestra un solo mensaje en vez de muchos $0.
+- El buscador dice "Buscar gastos", sin texto cortado.
+- Más espacio al final de cada pantalla.
+
 ## 2.0.1 (14/12/2026)
 
 - Se conectó la app al proyecto de Supabase.

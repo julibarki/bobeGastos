@@ -1,5 +1,10 @@
 # Cambios
 
+## 2.0.1 (14/12/2026)
+
+- Se conectó la app al proyecto de Supabase.
+- La clave pública ("publishable") se manda solo en el encabezado `apikey`, como indica Supabase.
+
 ## 2.0.0 (14/12/2026)
 
 - **Versión publicada en GitHub Pages con Supabase.** Tu mamá entra con un link y un PIN, sin cuenta.

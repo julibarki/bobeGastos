@@ -20,6 +20,7 @@ for name in "${!STEPS[@]}"; do
   python3 - "$name" "${STEPS[$name]}" <<'PY'
 import sys
 s=open('index.html',encoding='utf8').read(); m=open({'google':'tests/mock-google.js','supabase':'tests/mock-supabase.js'}.get(sys.argv[1],'tests/mock-db.js'),encoding='utf8').read()
+import re; s=re.sub(r"const SUPA=\{[^}]*\};","const SUPA={url:'',key:''};",s,count=1)
 if sys.argv[1]=='supabase': s=s.replace("const SUPA={url:'',key:''};","const SUPA={url:'https://prueba.supabase.co',key:'clave-de-prueba'};",1)
 s=s.replace('<script>\n{','<script>'+m+'</script>\n<script>\n{',1).replace('</body>','<script>'+sys.argv[2]+'</script></body>')
 open('tests/out/'+sys.argv[1]+'.html','w',encoding='utf8').write(s)

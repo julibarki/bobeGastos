@@ -14,6 +14,12 @@ var SHEET_NAME = 'Gastos';
 var HEADERS = ['id', 'fecha', 'monto_ars', 'categoria', 'descripcion',
                'dolar_compra', 'fecha_dolar', 'total_usd', 'tia_debe_usd', 'creado'];
 var TZ = 'America/Argentina/Buenos_Aires';
+
+/**
+ * PIN de acceso. Elegí uno (por ejemplo 4 a 6 números) y escribilo entre las comillas.
+ * Tu mamá y vos lo ponen una sola vez en cada celular. Dejalo vacío ('') para no pedir PIN.
+ */
+var PIN = '';
 var PAY_SHEET = 'Pagos';
 var PAY_HEADERS = ['id', 'fecha', 'monto_usd', 'nota', 'creado'];
 
@@ -59,7 +65,7 @@ function paySheet_() {
 function setup() {
   var sh = sheet_();
   Logger.log('Planilla lista: ' + sh.getParent().getUrl());
-  Logger.log('Prueba del dólar de hoy: ' + JSON.stringify(getRate(today_())));
+  Logger.log('Prueba del dólar de hoy: ' + JSON.stringify(getRate_(today_())));
 }
 
 function today_() { return Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd'); }
@@ -74,7 +80,7 @@ function rowToObj_(r) {
   };
 }
 
-function listExpenses() {
+function listExpenses_() {
   var sh = sheet_();
   var n = sh.getLastRow() - 1;
   if (n < 1) return [];
@@ -90,7 +96,7 @@ function clean_(e) {
   var dolar = Number(e.dolar);
   var fechaDolar = e.fechaDolar;
   if (!(dolar > 0)) {
-    var r = getRate(e.fecha);
+    var r = getRate_(e.fecha);
     dolar = r.compra; fechaDolar = r.fecha;
   }
   var total = Math.round(monto / dolar * 100) / 100;
@@ -108,7 +114,7 @@ function toRow_(id, c) {
           c.totalUsd, c.tiaUsd, new Date()];
 }
 
-function addExpense(e) {
+function addExpense_(e) {
   var lock = LockService.getScriptLock(); lock.waitLock(10000);
   try {
     var c = clean_(e);
@@ -127,7 +133,7 @@ function findRow_(sh, id) {
   return -1;
 }
 
-function updateExpense(e) {
+function updateExpense_(e) {
   var lock = LockService.getScriptLock(); lock.waitLock(10000);
   try {
     var sh = sheet_();
@@ -140,7 +146,7 @@ function updateExpense(e) {
   } finally { lock.releaseLock(); }
 }
 
-function deleteExpense(id) {
+function deleteExpense_(id) {
   var lock = LockService.getScriptLock(); lock.waitLock(10000);
   try {
     var sh = sheet_();
@@ -150,9 +156,27 @@ function deleteExpense(id) {
   } finally { lock.releaseLock(); }
 }
 
+/* ---------- Entrada única desde la app (con PIN) ---------- */
+
+var API_ = {
+  bootstrap: bootstrap_, getRate: getRate_,
+  addExpense: addExpense_, updateExpense: updateExpense_, deleteExpense: deleteExpense_,
+  addPayment: addPayment_, updatePayment: updatePayment_, deletePayment: deletePayment_
+};
+
+/** La app llama solo a esta función. Las demás terminan en _ y no se pueden llamar desde afuera. */
+function api(pin, fn, args) {
+  if (PIN && String(pin || '') !== String(PIN)) {
+    Utilities.sleep(800); // frena a quien intente adivinar
+    throw new Error('PIN_INVALIDO');
+  }
+  if (!Object.prototype.hasOwnProperty.call(API_, fn)) throw new Error('Acción desconocida.');
+  return API_[fn].apply(null, args || []);
+}
+
 /* ---------- Pagos de la tía (en USD) ---------- */
 
-function listPayments() {
+function listPayments_() {
   var sh = paySheet_();
   var n = sh.getLastRow() - 1;
   if (n < 1) return [];
@@ -172,7 +196,7 @@ function cleanPay_(p) {
   return { fecha: p.fecha, usd: usd, nota: String(p.nota || '').slice(0, 200) };
 }
 
-function addPayment(p) {
+function addPayment_(p) {
   var lock = LockService.getScriptLock(); lock.waitLock(10000);
   try {
     var c = cleanPay_(p); c.id = Utilities.getUuid();
@@ -181,7 +205,7 @@ function addPayment(p) {
   } finally { lock.releaseLock(); }
 }
 
-function updatePayment(p) {
+function updatePayment_(p) {
   var lock = LockService.getScriptLock(); lock.waitLock(10000);
   try {
     var sh = paySheet_(); var row = findRow_(sh, p.id);
@@ -192,7 +216,7 @@ function updatePayment(p) {
   } finally { lock.releaseLock(); }
 }
 
-function deletePayment(id) {
+function deletePayment_(id) {
   var lock = LockService.getScriptLock(); lock.waitLock(10000);
   try {
     var sh = paySheet_(); var row = findRow_(sh, id);
@@ -213,7 +237,7 @@ function fetchJson_(url) {
  * Devuelve {compra, venta, fecha, fuente} para el día pedido (AAAA-MM-DD).
  * Si ese día no hubo cotización, busca hacia atrás hasta 10 días.
  */
-function getRate(fecha) {
+function getRate_(fecha) {
   fecha = fecha || today_();
   var cache = CacheService.getScriptCache();
   var hoy = today_();
@@ -247,9 +271,9 @@ function getRate(fecha) {
 }
 
 /** Una sola llamada al abrir la app: gastos + dólar de hoy. */
-function bootstrap() {
+function bootstrap_() {
   var rate = null;
-  try { rate = getRate(today_()); } catch (e) { rate = null; }
-  return { gastos: listExpenses(), pagos: listPayments(), dolarHoy: rate, hoy: today_(),
+  try { rate = getRate_(today_()); } catch (e) { rate = null; }
+  return { gastos: listExpenses_(), pagos: listPayments_(), dolarHoy: rate, hoy: today_(),
            planilla: sheet_().getParent().getUrl() };
 }

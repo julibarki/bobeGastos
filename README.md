@@ -19,15 +19,18 @@ Está pensada para usar desde el celular (Android): se abre el link y se agrega 
 
 ## Cómo está hecha
 
-| Parte | Dónde |
-|---|---|
-| La app (un solo HTML, sin dependencias) | `app/index.html` |
-| Dónde corre | Un Artifact de Claude con base de datos online compartida (`claude.use("db")`) |
-| Datos | Colecciones `gastos`, `pagos` y `rates` en la base del artifact |
-| Dólar del día | Una tarea programada de Claude que corre de lunes a viernes a las 10:47 (hora de Buenos Aires). Lee [dolarapi.com](https://dolarapi.com) (hoy) y [argentinadatos.com](https://argentinadatos.com) (días anteriores), y guarda un documento por día en `rates` |
-| Alternativa sin Claude | `apps-script/`: la misma app sobre Google Apps Script + Google Sheets. Ver `docs/instalar-con-google-apps-script.md` |
+`app/index.html` es la app completa: un solo HTML, sin dependencias. Detecta sola dónde está corriendo y puede funcionar de tres maneras:
 
-### Datos
+| Forma | Para qué | Datos | Dólar |
+|---|---|---|---|
+| **Google Apps Script** (la recomendada) | Tu mamá entra con un link y un PIN, sin cuenta | Planilla de Google de Julian (pestañas Gastos y Pagos) | El servidor lo trae solo para cada fecha (dolarapi.com y argentinadatos.com) |
+| Artifact de Claude | Usarla dentro de Claude, con cuenta | Base de datos del artifact (`gastos`, `pagos`, `rates`) | Una tarea programada lo guarda de lunes a viernes |
+| Prueba local | Abrir el archivo en el navegador | Queda en el navegador | Fijo de ejemplo |
+
+- `apps-script/Code.gs` es el servidor de la versión de Google. Tiene una sola entrada pública, `api(pin, acción, datos)`, que controla el PIN. Las funciones internas terminan en `_` y no se pueden llamar desde afuera.
+- La instalación está en [`docs/instalar-con-google-apps-script.md`](docs/instalar-con-google-apps-script.md).
+
+### Datos (versión artifact; en Google son las mismas columnas en la planilla)
 
 - `gastos/{id}`: `fecha` (AAAA-MM-DD), `monto` (ARS), `categoria`, `descripcion`, `dolar` (compra usada), `fechaDolar`, `totalUsd`, `tiaUsd` (la mitad), `guardado`.
 - `pagos/{id}`: `fecha`, `usd`, `nota`, `guardado`.
@@ -35,11 +38,10 @@ Está pensada para usar desde el celular (Android): se abre el link y se agrega 
 
 Cada gasto guarda el dólar con el que se calculó, así que el saldo no cambia aunque después cambie la cotización. Si un día no hubo cotización (fin de semana o feriado), se usa la del último día hábil anterior.
 
-### Permisos
+### Acceso
 
-- Para ver los datos hay que iniciar sesión en Claude y estar invitado al artifact.
-- Para cargar datos hay que tener permiso de **Editor** (si la persona es de afuera de la cuenta) o de Contributor.
-- El dólar (`rates`) solo lo puede cambiar la persona dueña del artifact.
+- **Google:** entra cualquiera que tenga el link **y** el PIN (`var PIN` en `Code.gs`). Si alguien pone un PIN equivocado, el servidor tarda a propósito antes de responder.
+- **Artifact:** hace falta una cuenta de Claude invitada como Editor. El dólar solo lo puede cambiar la persona dueña.
 
 ## Cómo hacer cambios y sacar una versión nueva
 
@@ -51,6 +53,6 @@ Cada gasto guarda el dólar con el que se calculó, así que el saldo no cambia 
 3. Anotá el cambio en `CHANGELOG.md`.
 4. Corré la prueba: `bash tests/run.sh`. Abre la app con una base de datos falsa, carga un gasto y un pago, y deja capturas en `tests/out/`.
 5. Hacé un commit en `main` con un mensaje como "Versión X.Y.Z: ...". Si querés marcarla en GitHub, creá un Release con el tag `vX.Y.Z` desde la página del repositorio.
-6. Publicá `app/index.html` en el artifact. Pedíselo a Claude en el proyecto ("publicá la versión X.Y.Z") o pegalo a mano en el artifact.
+6. Actualizá la app de Google: pegá `app/index.html` y `apps-script/Code.gs`, y hacé **Nueva versión** (ver la guía de instalación). Si usás el artifact, pedile a Claude que publique la versión nueva.
 
 Si cambiás la forma de los datos guardados, la versión nueva tiene que seguir leyendo los gastos y pagos que ya existen.

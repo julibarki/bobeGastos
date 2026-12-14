@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Prueba de humo: abre la app con la base falsa en Chrome sin ventana,
 # carga un gasto y un pago, y saca capturas de cada pantalla en tests/out/.
+# La prueba "google" usa un servidor de Apps Script falso con PIN 1234.
 # Uso: bash tests/run.sh   (necesita google-chrome o chromium y python3)
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -11,12 +12,13 @@ declare -A STEPS=(
   [historial]="setTimeout(()=>tHist.click(),800)"
   [metricas]="setTimeout(()=>tMet.click(),800)"
   [formulario]="setTimeout(()=>add.click(),800)"
+  [google]="setTimeout(()=>{pinIn.value='1234';pinForm.requestSubmit();setTimeout(()=>{add.click();setTimeout(()=>{fMonto.value='32100';fMonto.dispatchEvent(new Event('input'));fSave.click()},400)},600)},800)"
 )
 fail=0
 for name in "${!STEPS[@]}"; do
   python3 - "$name" "${STEPS[$name]}" <<'PY'
 import sys
-s=open('app/index.html',encoding='utf8').read(); m=open('tests/mock-db.js',encoding='utf8').read()
+s=open('app/index.html',encoding='utf8').read(); m=open('tests/mock-google.js' if sys.argv[1]=='google' else 'tests/mock-db.js',encoding='utf8').read()
 s=s.replace('<script>\n{','<script>'+m+'</script>\n<script>\n{',1).replace('</body>','<script>'+sys.argv[2]+'</script></body>')
 open('tests/out/'+sys.argv[1]+'.html','w',encoding='utf8').write(s)
 PY

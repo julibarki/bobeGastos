@@ -328,11 +328,12 @@ nav button[aria-current=true] svg{background:#e2efe9;border-radius:99px;padding:
 </section>
 
 <div class="confirm" id="confirm"><div><h3 id="cfTitle">¿Borrar?</h3><p id="cfText"></p><div class="btns"><button id="cfNo">Cancelar</button><button class="x" id="cfYes">Borrar</button></div></div></div>
+<div class="confirm" id="pin" role="dialog" aria-labelledby="pinT"><div><h3 id="pinT">Ingresá el PIN</h3><p id="pinMsg">Te lo pasa Julian. Se pide una sola vez en este celular.</p><form id="pinForm"><input class="txt" id="pinIn" type="password" inputmode="numeric" autocomplete="off" aria-label="PIN" style="font-size:24px;letter-spacing:.3em;text-align:center;margin-bottom:12px"><button class="save" type="submit" style="margin-top:0">Entrar</button></form></div></div>
 <div class="toast" id="toast" role="status"><span id="tMsg"></span><button id="tAct" hidden></button></div>
 
 <script>
 {
-const VERSION='1.0.0';
+const VERSION='1.1.0';
 const IC={
   cart:'<path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/>',
   pill:'<rect x="3" y="9" width="18" height="7" rx="3.5" transform="rotate(-35 12 12.5)"/><path d="M9.3 8.6l4.8 6.9"/>',
@@ -376,7 +377,7 @@ const online=!live&&typeof window.claude!=='undefined'&&window.claude&&typeof wi
 let Online=null,RATES=[];
 const dbMsg=e=>{const c=e&&e.code;if(c==='invalid_argument')return 'No tenés permiso para guardar. Pedile a Julian que te invite como editora.';if(c==='quota_exceeded')return 'Se llenó el espacio de la base de datos.';if(c==='revoked'||c==='not_granted')return 'Se perdió la conexión. Cerrá y volvé a abrir la app.';return (e&&e.message)||String(e||'No se pudo guardar. Probá de nuevo.')};
 const call=(fn,...a)=>new Promise((ok,ko)=>{
-  if(live){google.script.run.withSuccessHandler(ok).withFailureHandler(e=>ko(e&&e.message||String(e)))[fn](...a);return}
+  if(live){google.script.run.withSuccessHandler(ok).withFailureHandler(e=>{const m=e&&e.message||String(e);if(/PIN_INVALIDO/.test(m)){askPin(!!store.get(PINKEY));ko('PIN')}else ko(m)}).api(store.get(PINKEY)||'',fn,a);return}
   if(online){if(!Online){ko('Todavía no hay conexión con los datos. Esperá unos segundos.');return}Online[fn](...a).then(ok,e=>ko(dbMsg(e)));return}
   setTimeout(()=>{try{ok(Demo[fn](...a))}catch(e){ko(e.message)}},200);
 });
@@ -429,7 +430,7 @@ const Demo=(()=>{
 })();
 
 /* ---- Estado ---- */
-const CACHE='gastos-abuela-cache-v2';
+const CACHE='gastos-abuela-cache-v2',PINKEY='gastos-bobe-pin';
 let G=[],P=[],today=iso(new Date()),cur=ym(today),rateHoy=null,editing=null,pEditing=null,rateForm=null,manualRate=false,view='inicio',unit='usd',cscope='mes',year=today.slice(0,4),planilla='',onConfirm=null;
 
 const monthName=k=>cap(mes(k))+' '+k.slice(0,4);
@@ -648,6 +649,10 @@ async function delPay(p){
   try{await call('deletePayment',p.id);cacheNow()}catch(e){P.push(p);render();toast('No se pudo borrar: '+e)}
 }
 
+/* ---- PIN (solo versión de Google) ---- */
+function askPin(wrong){$('pinMsg').textContent=wrong?'PIN incorrecto. Probá de nuevo.':'Te lo pasa Julian. Se pide una sola vez en este celular.';$('pinIn').value='';$('pin').classList.add('on');setTimeout(()=>$('pinIn').focus(),100)}
+$('pinForm').onsubmit=e=>{e.preventDefault();const v=$('pinIn').value.trim();if(!v)return;store.set(PINKEY,v);$('pin').classList.remove('on');refresh(true)};
+
 /* ---- Cargar datos ---- */
 let loading=false;
 function apply(d){G=d.gastos||[];P=d.pagos||[];if(d.hoy)today=d.hoy;rateHoy=d.dolarHoy||rateHoy;planilla=d.planilla||'';render()}
@@ -655,7 +660,7 @@ async function refresh(quiet){
   if(online){if(Online){rateHoy=rateFor(today);render();if(!quiet)toast('Todo al día: se actualiza solo')}return}
   if(loading)return;loading=true;$('rateChip').classList.add('busy');
   try{const d=await call('bootstrap');apply(d);if(live)store.set(CACHE,d);if(!quiet)toast('Datos actualizados')}
-  catch(e){if(!G.length)$('list').innerHTML=`<div class="empty"><b>No se pudo cargar</b>${esc(e)}<br><br>Revisá la conexión y tocá el dólar de arriba para reintentar.</div>`;else toast('Sin conexión: muestro lo último guardado')}
+  catch(e){if(e==='PIN')return;if(!G.length)$('list').innerHTML=`<div class="empty"><b>No se pudo cargar</b>${esc(e)}<br><br>Revisá la conexión y tocá el dólar de arriba para reintentar.</div>`;else toast('Sin conexión: muestro lo último guardado')}
   finally{loading=false;$('rateChip').classList.remove('busy')}
 }
 

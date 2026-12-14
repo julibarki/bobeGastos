@@ -36,12 +36,14 @@ button{cursor:pointer;border:0;background:none}
 .prog{height:8px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
 .prog i{display:block;height:100%;background:var(--lime);border-radius:99px}
 .hero .sub{color:#cfe3dc;font-size:14px;margin-top:6px}
-.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.acts .btn{flex:1 1 0;min-width:0}
+.acts .btn.big{flex-basis:100%}
 .btn{height:52px;border-radius:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-size:15px;padding:0 10px;text-align:center}
 .btn svg{width:20px;height:20px;flex:none}
 .btn.lm{background:var(--lime);color:var(--g)}
 .btn.o{background:rgba(255,255,255,.1);color:#fff;height:46px;font-size:14px;font-weight:500}
-.btn.big{grid-column:1/-1;height:62px;border-radius:16px;background:var(--coral);color:#fff;font:700 19px "Inter Tight";box-shadow:0 6px 18px rgba(255,111,89,.35)}
+.btn.big{height:62px;border-radius:16px;background:var(--coral);color:#fff;font:700 19px "Inter Tight";box-shadow:0 6px 18px rgba(255,111,89,.35)}
 .btn.big svg{width:24px;height:24px}
 
 /* Mes */
@@ -51,6 +53,14 @@ button{cursor:pointer;border:0;background:none}
 .mnav b{font:700 20px "Inter Tight";text-align:center;flex:1}
 .ib{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--g)}
 .ib svg{width:22px;height:22px}
+.ib:disabled{opacity:.3;cursor:default}
+.dk{display:none}
+.hb{margin-top:12px}.hb div{display:flex;justify-content:space-between;gap:8px;font-size:15px}.hb span{color:var(--mut);white-space:nowrap}
+.hb i{display:block;height:8px;border-radius:99px;background:var(--soft);margin-top:6px;overflow:hidden}.hb u{display:block;height:100%;border-radius:99px}
+.t6{display:flex;align-items:flex-end;gap:10px;height:170px;margin-top:8px}
+.t6 button{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px}
+.t6 i{display:block;width:100%;max-width:44px;border-radius:8px 8px 3px 3px;background:#c6dcd4}
+.t6 .on i{background:var(--g)}.t6 small{font-size:12px;color:var(--mut);white-space:nowrap}.t6 em{font-style:normal;font-size:13px;color:var(--mut)}.t6 .on em{color:var(--g);font-weight:700}
 .msum{background:var(--card);border-radius:20px;padding:14px 16px;margin:10px 0 4px}
 .msum .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .msum span{display:block;font-size:12.5px;color:var(--mut)}
@@ -224,17 +234,25 @@ nav button[aria-current=true] svg{background:#e2efe9;border-radius:99px;padding:
   nav button:hover{background:var(--soft)}
   nav button[aria-current=true]{background:#e2efe9}
   nav button[aria-current=true] svg{background:none;padding:0;width:24px;height:24px}
-  .app{max-width:1180px;margin:0 0 0 232px;padding:0 36px 48px}
-  .demo{margin:0 -36px}
-  .top{border-radius:0 0 28px 28px;padding:20px 28px 26px;margin:0 0 22px}
+  .app{max-width:none;margin:0 0 0 232px;padding:24px 40px 48px}
+  .app>*{max-width:1640px;margin-left:auto;margin-right:auto}
+  .demo{border-radius:12px;margin-bottom:16px}
+  .top{border-radius:28px;padding:24px 32px 30px;margin-bottom:24px}
+  body[data-v=inicio] .top .title{display:none}
+  body[data-v=inicio] .bar{justify-content:flex-end;min-height:0}
+  body[data-v=inicio] .hero{margin-top:0}
+  .dk{display:block}
+  #vInicio #mcats{grid-column:1;grid-row:3;margin:14px 0 0}
+  #vInicio #mtrend{grid-column:1;grid-row:4;margin:14px 0 0}
+  #list .empty{min-height:240px;display:flex;flex-direction:column;justify-content:center}
   .title{font-size:26px}
   #homeHead{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:32px;align-items:end}
   #homeHead .acts{margin-top:0}
   .sec{padding:0}
-  #vInicio:not([hidden]){display:grid;grid-template-columns:380px minmax(0,1fr);gap:0 28px;align-items:start}
+  #vInicio:not([hidden]){display:grid;grid-template-columns:minmax(360px,30%) minmax(0,1fr);gap:0 28px;align-items:start}
   #vInicio .mnav{grid-column:1;grid-row:1}
   #vInicio .msum{grid-column:1;grid-row:2;margin-top:12px}
-  #vInicio #list{grid-column:2;grid-row:1/span 3}
+  #vInicio #list{grid-column:2;grid-row:1/span 5}
   .item:hover,.mcard:hover{box-shadow:0 4px 14px rgba(0,0,0,.08)}
   #vHist .search{max-width:520px}
   #hist{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;align-items:start}
@@ -242,12 +260,18 @@ nav button[aria-current=true] svg{background:#e2efe9;border-radius:99px;padding:
   #hist .mcard{margin:0}
   #metBody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;align-items:start}
   #metBody>.seg.y{grid-column:1/-1;justify-self:start}
-  #metBody>.verdict,#metBody>.kpis,#metBody>.card:first-of-type{grid-column:1/-1}
+  #metBody{grid-auto-flow:row dense}
+  #metBody>.verdict,#metBody>.kpis{grid-column:1/-1}
+  #metBody>.card{grid-column:1}
+  #metBody>.card.ccat{grid-column:2;grid-row:span 3}
   .kpis{grid-template-columns:repeat(3,1fr)}
-  .cols{height:240px}
+  .cols{height:260px}
+}
+@media(min-width:1500px){
+  .kpis{grid-template-columns:repeat(6,1fr)}
+  #homeHead{grid-template-columns:minmax(0,1fr) 460px}
   .fab{right:36px;bottom:32px;width:auto;padding:0 28px}
   .fab span{display:inline}
-  #homeHead .acts{grid-template-columns:1fr 1fr}
   .sheet{background:rgba(16,32,28,.45)}
   .sheet .in{background:var(--bg);border-radius:24px;margin:40px auto;padding:20px 24px 28px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
   .toast{bottom:32px;left:calc(50% + 116px)}
@@ -285,6 +309,8 @@ nav button[aria-current=true] svg{background:#e2efe9;border-radius:99px;padding:
       <button class="ib" id="next" aria-label="Mes siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
     </div>
     <div class="msum" id="msum"></div>
+    <div class="card dk" id="mcats"></div>
+    <div class="card dk" id="mtrend"></div>
     <div id="list"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
   </main>
 
@@ -305,7 +331,7 @@ nav button[aria-current=true] svg{background:#e2efe9;border-radius:99px;padding:
       <div class="seg" id="unit"><button data-u="ars" aria-pressed="false">Pesos</button><button data-u="usd" aria-pressed="true">Dólares</button><button data-u="tia" aria-pressed="false">Su mitad</button></div>
       <div class="cols" id="cols"></div>
     </div>
-    <div class="card">
+    <div class="card ccat">
       <h3 id="catTitle">En qué se gasta</h3>
       <div class="seg" id="cscope"><button data-s="mes" aria-pressed="true" id="cMes">Este mes</button><button data-s="anio" aria-pressed="false" id="cAnio">Todo el año</button></div>
       <div class="donut" id="donut"></div>
@@ -390,7 +416,7 @@ nav button[aria-current=true] svg{background:#e2efe9;border-radius:99px;padding:
 
 <script>
 {
-const VERSION='2.2.0';
+const VERSION='2.2.1';
 /* Conexión a Supabase (versión publicada en GitHub Pages). La clave "anon/publishable" es pública por diseño:
    las tablas están cerradas y todo pasa por funciones que piden el PIN (ver supabase/schema.sql). */
 const SUPA={url:'https://dfqescxcedqpmhhablql.supabase.co',key:'sb_publishable_bPhU9JeEWhUi9fIzOpTGFg_yajYGzHO'};
@@ -550,7 +576,7 @@ function renderHome(){
   $('owedBar').style.width=(deuda?Math.min(100,pag/deuda*100):0)+'%';
   $('owedSub').textContent=deuda?`Ya pagó ${usd0(pag)} de ${usd0(deuda)} en total.`:'Cuando cargues gastos, acá vas a ver cuánto te debe.';
   $('mname').textContent=monthName(cur);
-  $('next').style.visibility=cur>=ym(today)?'hidden':'visible';
+  $('next').disabled=cur>=ym(today);
   const M=inMonth(cur),Pm=paysIn(cur);
   const pesos=sum(M,'monto'),tot=sum(M,'totalUsd'),tia=sum(M,'tiaUsd');
   const pk=shiftMonth(cur,-1),pm=inMonth(pk),dU=pct(tot,sum(pm,'totalUsd')),dA=pct(pesos,sum(pm,'monto'));
@@ -563,6 +589,11 @@ function renderHome(){
     `\n\nTotal del mes: ${ars(pesos)} = ${usd(tot)}\nTu parte del mes (la mitad): ${usd(tia)}`+(Pm.length?`\nPagos recibidos este mes: ${usd(sum(Pm,'usd'))}`:'')+`\n\n*Saldo pendiente total: ${usd(Math.max(0,o))}*`;
   $('share').href='https://wa.me/?text='+encodeURIComponent(msg);
   $('share').hidden=!M.length&&!(o>0.009);
+  // Solo compu: en qué se gastó el mes y los últimos 6 meses
+  const bc=CATS.map(c=>({...c,v:sum(M.filter(g=>g.categoria===c.n),'monto')})).filter(c=>c.v>0).sort((a,b)=>b.v-a.v);
+  $('mcats').innerHTML=`<h3>En qué se gastó</h3>`+(bc.length?bc.map(c=>`<div class="hb"><div><b>${esc(c.n)}</b><span>${ars(c.v)} · ${Math.round(c.v/(pesos||1)*100)}%</span></div><i><u style="width:${c.v/bc[0].v*100}%;background:${c.c}"></u></i></div>`).join(''):`<p class="m">Cuando cargues gastos de este mes, acá ves en qué se fue la plata.</p>`);
+  const k6=[];for(let i=5;i>=0;i--)k6.push(shiftMonth(cur,-i));const v6=k6.map(k=>sum(inMonth(k),'totalUsd')),m6=Math.max(1,...v6);
+  $('mtrend').innerHTML=`<h3>Últimos 6 meses</h3><p class="m">Gasto total en dólares.</p><div class="t6">${k6.map((k,i)=>`<button class="${k===cur?'on':''}" data-m="${k}"><small>${v6[i]?usd0(v6[i]):''}</small><i style="height:${Math.max(3,v6[i]/m6*100)}%"></i><em>${cap(mes(k)).slice(0,3)}</em></button>`).join('')}</div>`;
 }
 
 function renderHist(){
@@ -762,6 +793,7 @@ if('IntersectionObserver'in window)new IntersectionObserver(([e])=>{if(e.isInter
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeSheets);
 const openItem=e=>{const b=e.target.closest('.item');if(!b)return;if(b.dataset.pid)openPay(P.find(p=>p.id===b.dataset.pid));else openForm(G.find(g=>g.id===b.dataset.id))};
 $('list').onclick=openItem;
+$('mtrend').onclick=e=>{const b=e.target.closest('[data-m]');if(b){cur=b.dataset.m;render()}};
 $('hist').onclick=e=>{const m=e.target.closest('.mcard');if(m){cur=m.dataset.m;setView('inicio');return}openItem(e)};
 $('q').oninput=renderHist;
 $('cols').onclick=e=>{const b=e.target.closest('.col');if(b){cur=b.dataset.m;renderMetrics()}};

@@ -1,5 +1,16 @@
 # Cambios
 
+## 2.2.1 (14/12/2026)
+
+Vista para compu, mejorada:
+
+- Usa todo el ancho en monitores grandes (hasta 1640 px de contenido) y la tarjeta verde tiene margen arriba.
+- En Inicio ya no se repite "Gastos de la Bobe" en el encabezado.
+- Los botones de abajo de "Cargar gasto" ocupan el ancho completo, aunque haya uno solo.
+- La flecha del mes siguiente se ve apagada en vez de desaparecer.
+- Inicio en compu suma "En qué se gastó" el mes y "Últimos 6 meses" en la columna izquierda.
+- Métricas acomoda las tarjetas en dos columnas sin huecos y los 6 indicadores en una fila en pantallas grandes.
+
 ## 2.2.0 (14/12/2026)
 
 Cambios visuales:

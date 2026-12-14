@@ -1,5 +1,14 @@
 # Cambios
 
+## 2.2.0 (14/12/2026)
+
+Cambios visuales:
+
+- **Vista para compu:** con pantalla ancha, el menú va al costado y el contenido se ordena en columnas. Los formularios se abren como una ventana en el centro. En el celular se ve igual que antes.
+- **"Cargar gasto" es el botón principal** de Inicio: grande y naranja. "Registrar pago" y "Mandar resumen" pasan a ser botones más chicos. El botón redondo "+" aparece cuando bajás y el grande ya no se ve.
+- **Borrar más a mano:** al abrir un gasto o un pago aparece "Borrar" arriba, al lado de la X. Siempre pide confirmación y deja deshacer.
+- **Se sacó la categoría Cuidadora** de la lista. Los gastos viejos con esa categoría se siguen viendo.
+
 ## 2.1.1 (14/12/2026)
 
 Solo cambios visuales, pensados para la letra grande de Android:

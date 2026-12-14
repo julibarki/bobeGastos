@@ -36,11 +36,13 @@ button{cursor:pointer;border:0;background:none}
 .prog{height:8px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
 .prog i{display:block;height:100%;background:var(--lime);border-radius:99px}
 .hero .sub{color:#cfe3dc;font-size:14px;margin-top:6px}
-.acts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;margin-top:16px}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
 .btn{height:52px;border-radius:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-size:15px;padding:0 10px;text-align:center}
 .btn svg{width:20px;height:20px;flex:none}
 .btn.lm{background:var(--lime);color:var(--g)}
-.btn.o{background:rgba(255,255,255,.1);color:#fff}
+.btn.o{background:rgba(255,255,255,.1);color:#fff;height:46px;font-size:14px;font-weight:500}
+.btn.big{grid-column:1/-1;height:62px;border-radius:16px;background:var(--coral);color:#fff;font:700 19px "Inter Tight";box-shadow:0 6px 18px rgba(255,111,89,.35)}
+.btn.big svg{width:24px;height:24px}
 
 /* Mes */
 .sec{padding:16px 16px 0}
@@ -62,7 +64,7 @@ button{cursor:pointer;border:0;background:none}
 .dot{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff}
 .dot svg{width:22px;height:22px}
 .item .t{flex:1;min-width:0}
-.item .t b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-weight:600;overflow:hidden;overflow-wrap:break-word;line-height:1.25}
+.item .t b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-weight:600;overflow:hidden;overflow-wrap:break-word;hyphens:auto;line-height:1.25}
 .item .t span{font-size:13px;color:var(--mut)}
 .item .r{text-align:right;flex:0 1 auto;max-width:44%}
 .item .r b{display:block;font:700 17px "Inter Tight";white-space:nowrap}
@@ -92,9 +94,10 @@ button{cursor:pointer;border:0;background:none}
 /* Botón cargar + navegación */
 .fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(80px + env(safe-area-inset-bottom));min-height:60px;padding:0 28px;border-radius:99px;background:var(--coral);color:#fff;font:700 18px "Inter Tight";display:flex;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(255,111,89,.45);z-index:5;white-space:nowrap}
 .fab svg{width:24px;height:24px;flex:none}
-body:not([data-v=inicio]) .fab{left:auto;right:16px;transform:none;width:60px;padding:0;justify-content:center}
-body:not([data-v=inicio]) .fab span{display:none}
-@media(min-width:600px){body:not([data-v=inicio]) .fab{right:calc(50% - 264px)}}
+.fab{left:auto;right:16px;transform:none;width:60px;padding:0;justify-content:center}
+.fab span{display:none}
+body[data-v=inicio][data-hb] .fab{display:none}
+@media(min-width:600px) and (max-width:899px){.fab{right:calc(50% - 264px)}}
 nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:4}
 nav button{flex:1;max-width:190px;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;color:var(--mut)}
 nav button svg{width:24px;height:24px}
@@ -160,10 +163,10 @@ nav button[aria-current=true] svg{background:#e2efe9;border-radius:99px;padding:
 .amount:focus-within{border-color:var(--g)}
 .amount span{font:700 30px "Inter Tight";color:var(--mut);white-space:nowrap;margin-right:6px}
 .amount input{border:0;outline:0;background:none;width:100%;font:800 40px "Inter Tight";padding:8px 6px}
-.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
 .chip{min-height:52px;min-width:0;border-radius:14px;background:#fff;border:2px solid transparent;display:flex;align-items:center;gap:8px;padding:6px 8px;font-weight:500;text-align:left;line-height:1.15}
-.chip span:last-child{min-width:0;overflow-wrap:anywhere}
-.chip .dot{width:32px;height:32px;border-radius:9px;flex:none}
+.chip span:last-child{min-width:0;overflow-wrap:break-word;font-size:15px}
+.chip .dot{width:30px;height:30px;border-radius:9px;flex:none}
 .chip .dot svg{width:18px;height:18px}
 .chip[aria-pressed=true]{border-color:var(--g);background:#eaf4ef;font-weight:600}
 .txt{width:100%;min-height:52px;border-radius:14px;border:2px solid transparent;background:#fff;padding:0 14px;font-size:17px}
@@ -188,7 +191,9 @@ nav button[aria-current=true] svg{background:#e2efe9;border-radius:99px;padding:
 .save{width:100%;min-height:60px;margin-top:20px;border-radius:18px;background:var(--coral);color:#fff;font:700 19px "Inter Tight"}
 .save.gr{background:var(--ok)}
 .save:disabled{opacity:.45}
-.del{width:100%;min-height:52px;margin-top:10px;border-radius:16px;color:#c0392b;font-weight:600}
+.del{width:100%;min-height:52px;margin-top:10px;border-radius:16px;color:#c0392b;font-weight:600;border:2px solid #f1c4bd;background:#fff}
+.trash{margin-left:auto;margin-right:8px;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:99px;background:#fdecea;color:#c0392b;font-weight:600;font-size:15px}
+.trash svg{width:20px;height:20px}
 .err{color:#c0392b;font-size:14px;margin-top:8px;min-height:20px}
 
 /* Avisos */
@@ -209,6 +214,45 @@ nav button[aria-current=true] svg{background:#e2efe9;border-radius:99px;padding:
 .demo{background:var(--lime);color:var(--g);font-size:13px;text-align:center;padding:6px 10px}
 .foot{text-align:center;font-size:13px;color:var(--mut);padding:24px 16px}
 .foot a{color:var(--g2)}
+
+/* Compu: menú al costado y contenido en columnas */
+@media(min-width:900px){
+  body{background:var(--bg)}
+  nav{top:0;bottom:0;right:auto;width:232px;flex-direction:column;justify-content:flex-start;gap:4px;padding:24px 14px;border-top:0;border-right:1px solid var(--line)}
+  nav::before{content:"Gastos de la Bobe";font:800 20px "Inter Tight";color:var(--g);padding:4px 12px 20px}
+  nav button{flex:none;max-width:none;min-height:48px;flex-direction:row;justify-content:flex-start;gap:12px;padding:0 12px;border-radius:12px;font-size:15px}
+  nav button:hover{background:var(--soft)}
+  nav button[aria-current=true]{background:#e2efe9}
+  nav button[aria-current=true] svg{background:none;padding:0;width:24px;height:24px}
+  .app{max-width:1180px;margin:0 0 0 232px;padding:0 36px 48px}
+  .demo{margin:0 -36px}
+  .top{border-radius:0 0 28px 28px;padding:20px 28px 26px;margin:0 0 22px}
+  .title{font-size:26px}
+  #homeHead{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:32px;align-items:end}
+  #homeHead .acts{margin-top:0}
+  .sec{padding:0}
+  #vInicio:not([hidden]){display:grid;grid-template-columns:380px minmax(0,1fr);gap:0 28px;align-items:start}
+  #vInicio .mnav{grid-column:1;grid-row:1}
+  #vInicio .msum{grid-column:1;grid-row:2;margin-top:12px}
+  #vInicio #list{grid-column:2;grid-row:1/span 3}
+  .item:hover,.mcard:hover{box-shadow:0 4px 14px rgba(0,0,0,.08)}
+  #vHist .search{max-width:520px}
+  #hist{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;align-items:start}
+  #hist .total,#hist .empty{grid-column:1/-1;grid-template-columns:repeat(4,1fr);margin:0}
+  #hist .mcard{margin:0}
+  #metBody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;align-items:start}
+  #metBody>.seg.y{grid-column:1/-1;justify-self:start}
+  #metBody>.verdict,#metBody>.kpis,#metBody>.card:first-of-type{grid-column:1/-1}
+  .kpis{grid-template-columns:repeat(3,1fr)}
+  .cols{height:240px}
+  .fab{right:36px;bottom:32px;width:auto;padding:0 28px}
+  .fab span{display:inline}
+  #homeHead .acts{grid-template-columns:1fr 1fr}
+  .sheet{background:rgba(16,32,28,.45)}
+  .sheet .in{background:var(--bg);border-radius:24px;margin:40px auto;padding:20px 24px 28px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+  .toast{bottom:32px;left:calc(50% + 116px)}
+  .foot{text-align:left;padding-left:0}
+}
 </style>
 </head>
 <body data-v="inicio">
@@ -227,7 +271,8 @@ nav button[aria-current=true] svg{background:#e2efe9;border-radius:99px;padding:
         <div class="sub" id="owedSub">Cargando…</div>
       </div>
       <div class="acts">
-        <button class="btn lm" id="addPay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Registrar pago</button>
+        <button class="btn big" id="add2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Cargar gasto</button>
+        <button class="btn o" id="addPay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Registrar pago</button>
         <a class="btn o" id="share" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.300-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Mandar resumen</a>
       </div>
     </div>
@@ -291,7 +336,7 @@ nav button[aria-current=true] svg{background:#e2efe9;border-radius:99px;padding:
 
 <section class="sheet" id="sheet" aria-modal="true" role="dialog" aria-labelledby="fTitle">
   <div class="in">
-    <div class="shead"><h2 id="fTitle">Nuevo gasto</h2><button class="close" data-close aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="shead"><h2 id="fTitle">Nuevo gasto</h2><button class="trash" id="fDelTop" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Borrar</button><button class="close" data-close aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <form id="form" autocomplete="off">
       <label class="l" for="fMonto">¿Cuánto gastaste?</label>
       <div class="amount"><span>$</span><input id="fMonto" inputmode="decimal" placeholder="0" aria-label="Monto en pesos"></div>
@@ -318,7 +363,7 @@ nav button[aria-current=true] svg{background:#e2efe9;border-radius:99px;padding:
 
 <section class="sheet" id="psheet" aria-modal="true" role="dialog" aria-labelledby="pTitle">
   <div class="in">
-    <div class="shead"><h2 id="pTitle">Pago de tu hermana</h2><button class="close" data-close aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="shead"><h2 id="pTitle">Pago de tu hermana</h2><button class="trash" id="pDelTop" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Borrar</button><button class="close" data-close aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <form id="pform" autocomplete="off">
       <label class="l" for="pMonto">¿Cuántos dólares te mandó?</label>
       <div class="amount"><span>USD</span><input id="pMonto" inputmode="decimal" placeholder="0" aria-label="Monto en dólares"></div>
@@ -345,7 +390,7 @@ nav button[aria-current=true] svg{background:#e2efe9;border-radius:99px;padding:
 
 <script>
 {
-const VERSION='2.1.1';
+const VERSION='2.2.0';
 /* Conexión a Supabase (versión publicada en GitHub Pages). La clave "anon/publishable" es pública por diseño:
    las tablas están cerradas y todo pasa por funciones que piden el PIN (ver supabase/schema.sql). */
 const SUPA={url:'https://dfqescxcedqpmhhablql.supabase.co',key:'sb_publishable_bPhU9JeEWhUi9fIzOpTGFg_yajYGzHO'};
@@ -362,7 +407,7 @@ const IC={
   pay:'<path d="M20 6L9 17l-5-5"/>'};
 const CATS=[
   {n:'Supermercado',c:'#2e8b57',i:'cart'},{n:'Farmacia',c:'#e05a47',i:'pill'},{n:'Médico',c:'#3a6fd8',i:'med'},
-  {n:'Cuidadora',c:'#8e5bd1',i:'care'},{n:'Alquiler',c:'#00897b',i:'key'},{n:'Servicios',c:'#e0a100',i:'bolt'},
+  {n:'Cuidadora',c:'#8e5bd1',i:'care',old:1},{n:'Alquiler',c:'#00897b',i:'key'},{n:'Servicios',c:'#e0a100',i:'bolt'},
   {n:'Transporte',c:'#5d6d68',i:'car'},{n:'Ropa',c:'#d0548d',i:'shirt'},{n:'Otros',c:'#7a8a85',i:'dots'}];
 const cat=n=>CATS.find(c=>c.n===n)||{n,c:'#7a8a85',i:'dots'};
 const svgI=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
@@ -450,7 +495,7 @@ const Demo=(()=>{
   const rate={compra:1605,venta:1655,fecha:hoy,fuente:'Banco Nación'};
   let rows=store.get(KEY),pays=store.get(PKEY);
   if(!Array.isArray(rows)){rows=[];pays=[];const now=new Date();let k=0;
-    const sample=[['Farmacia','Remedios de la presión',48500],['Supermercado','Compra del mes',186000],['Cuidadora','Semana de Rosa',150000],['Médico','Consulta cardiólogo',65000],['Servicios','Luz y gas',72300],['Alquiler','Alquiler del depto',420000],['Transporte','Remís al hospital',15500]];
+    const sample=[['Farmacia','Remedios de la presión',48500],['Supermercado','Compra del mes',186000],['Ropa','Pantuflas y abrigo',38000],['Médico','Consulta cardiólogo',65000],['Servicios','Luz y gas',72300],['Alquiler','Alquiler del depto',420000],['Transporte','Remís al hospital',15500]];
     for(let m=0;m<8;m++){const base=new Date(now.getFullYear(),now.getMonth()-m,1);let half=0;
       sample.forEach((s,i)=>{if((m+i)%5===4&&s[0]!=='Alquiler')return;const day=Math.min(1+i*4,m===0?now.getDate():28);
         const f=iso(new Date(base.getFullYear(),base.getMonth(),day));
@@ -609,7 +654,7 @@ function ask(title,text,fn){$('cfTitle').textContent=title;$('cfText').textConte
 
 /* ---- Gasto ---- */
 let catSel='Supermercado';
-function drawChips(){$('chips').innerHTML=CATS.map(c=>`<button type="button" class="chip" data-c="${c.n}" aria-pressed="${c.n===catSel}">${icon(c.n)}<span>${c.n}</span></button>`).join('');drawSugs()}
+function drawChips(){$('chips').innerHTML=CATS.filter(c=>!c.old||c.n===catSel).map(c=>`<button type="button" class="chip" data-c="${c.n}" aria-pressed="${c.n===catSel}">${icon(c.n)}<span>${c.n}</span></button>`).join('');drawSugs()}
 function drawSugs(){
   const cnt={};G.filter(g=>g.categoria===catSel&&g.descripcion).forEach(g=>{cnt[g.descripcion]=(cnt[g.descripcion]||0)+1});
   $('sugs').innerHTML=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,4).map(x=>`<button type="button">${esc(x[0])}</button>`).join('');
@@ -632,7 +677,7 @@ async function loadRate(){
 function setManual(on){manualRate=on;$('manual').classList.toggle('on',on);$('cEdit').textContent=on?'Usar el dólar automático':'Cambiar el dólar a mano'}
 function openForm(g){
   editing=g||null;setManual(false);$('fErr').textContent='';
-  $('fTitle').textContent=g?'Editar gasto':'Nuevo gasto';$('fDel').hidden=!g;$('fSave').textContent=g?'Guardar cambios':'Guardar gasto';
+  $('fTitle').textContent=g?'Editar gasto':'Nuevo gasto';$('fDel').hidden=$('fDelTop').hidden=!g;$('fSave').textContent=g?'Guardar cambios':'Guardar gasto';
   catSel=g?g.categoria:'Supermercado';
   $('fMonto').value=g?fmtIn(g.monto):'';$('fDesc').value=g?g.descripcion:'';
   $('fFecha').value=g?g.fecha:today;$('fFecha').max=today;$('fDolar').value='';drawChips();drawDates($('fDates'),$('fFecha'));
@@ -662,7 +707,7 @@ function updPay(){
 }
 function openPay(p){
   pEditing=p||null;$('pErr').textContent='';
-  $('pTitle').textContent=p?'Editar pago':'Pago de tu hermana';$('pDel').hidden=!p;$('pSave').textContent=p?'Guardar cambios':'Guardar pago';
+  $('pTitle').textContent=p?'Editar pago':'Pago de tu hermana';$('pDel').hidden=$('pDelTop').hidden=!p;$('pSave').textContent=p?'Guardar cambios':'Guardar pago';
   $('pMonto').value=p?fmtIn(p.usd):'';$('pNota').value=p?p.nota:'';$('pFecha').value=p?p.fecha:today;$('pFecha').max=today;
   drawDates($('pDates'),$('pFecha'));updPay();openSheet('psheet');
   if(!p)setTimeout(()=>$('pMonto').focus(),150);
@@ -712,7 +757,8 @@ $('prev').onclick=()=>{cur=shiftMonth(cur,-1);render()};
 $('next').onclick=()=>{if(cur<ym(today)){cur=shiftMonth(cur,1);render()}};
 $('tInicio').onclick=()=>{if(view==='inicio')cur=ym(today);setView('inicio')};$('tHist').onclick=()=>setView('hist');$('tMet').onclick=()=>setView('met');
 $('rateChip').onclick=()=>refresh(false);
-$('add').onclick=()=>openForm();$('addPay').onclick=()=>openPay();
+$('add').onclick=$('add2').onclick=()=>openForm();
+if('IntersectionObserver'in window)new IntersectionObserver(([e])=>{if(e.isIntersecting)document.body.dataset.hb='';else delete document.body.dataset.hb}).observe($('add2'));$('addPay').onclick=()=>openPay();
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeSheets);
 const openItem=e=>{const b=e.target.closest('.item');if(!b)return;if(b.dataset.pid)openPay(P.find(p=>p.id===b.dataset.pid));else openForm(G.find(g=>g.id===b.dataset.id))};
 $('list').onclick=openItem;
@@ -735,6 +781,7 @@ $('fFecha').onchange=()=>{drawDates($('fDates'),$('fFecha'));if(!manualRate)load
 $('cEdit').onclick=()=>{setManual(!manualRate);if(manualRate){$('fDolar').value=rateForm&&rateForm.compra?String(rateForm.compra).replace('.',','):'';$('fDolar').focus()}else loadRate();updCalc()};
 $('form').onsubmit=save;$('pform').onsubmit=savePay;
 $('fDel').onclick=()=>{const g=editing;ask('¿Borrar este gasto?',`${g.categoria}${g.descripcion?' · '+g.descripcion:''} por ${ars(g.monto)}.`,()=>delExpense(g))};
+$('fDelTop').onclick=()=>$('fDel').click();$('pDelTop').onclick=()=>$('pDel').click();
 $('pDel').onclick=()=>{const p=pEditing;ask('¿Borrar este pago?',`Pago de ${usd(p.usd)} del ${fdate(p.fecha).toLocaleDateString('es-AR')}.`,()=>delPay(p))};
 $('cfNo').onclick=()=>$('confirm').classList.remove('on');
 $('cfYes').onclick=()=>{$('confirm').classList.remove('on');if(onConfirm)onConfirm()};

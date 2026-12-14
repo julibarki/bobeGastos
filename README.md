@@ -50,7 +50,7 @@ Cada gasto guarda el dólar con el que se calculó, así que el saldo no cambia 
    - **z** para un arreglo.
 3. Anotá el cambio en `CHANGELOG.md`.
 4. Corré la prueba: `bash tests/run.sh`. Abre la app con una base de datos falsa, carga un gasto y un pago, y deja capturas en `tests/out/`.
-5. Hacé un commit y un tag: `git tag vX.Y.Z`.
+5. Hacé un commit en `main` con un mensaje como "Versión X.Y.Z: ...". Si querés marcarla en GitHub, creá un Release con el tag `vX.Y.Z` desde la página del repositorio.
 6. Publicá `app/index.html` en el artifact. Pedíselo a Claude en el proyecto ("publicá la versión X.Y.Z") o pegalo a mano en el artifact.
 
 Si cambiás la forma de los datos guardados, la versión nueva tiene que seguir leyendo los gastos y pagos que ya existen.

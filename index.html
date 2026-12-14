@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>Gastos de la Bobe</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="theme-color" content="#00463c">
 <meta name="claude:search" content="App móvil para cargar gastos en pesos argentinos, convertirlos al dólar oficial compra del día y dividirlos a la mitad entre dos hermanas. Registra los pagos recibidos y muestra el saldo pendiente, el historial con buscador y métricas del gasto total en pesos y dólares. Los datos se guardan online y se comparten entre quienes la usan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -333,7 +337,10 @@ nav button[aria-current=true] svg{background:#e2efe9;border-radius:99px;padding:
 
 <script>
 {
-const VERSION='1.1.0';
+const VERSION='2.0.0';
+/* Conexión a Supabase (versión publicada en GitHub Pages). La clave "anon/publishable" es pública por diseño:
+   las tablas están cerradas y todo pasa por funciones que piden el PIN (ver supabase/schema.sql). */
+const SUPA={url:'',key:''};
 const IC={
   cart:'<path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/>',
   pill:'<rect x="3" y="9" width="18" height="7" rx="3.5" transform="rotate(-35 12 12.5)"/><path d="M9.3 8.6l4.8 6.9"/>',
@@ -374,18 +381,20 @@ const store={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){ret
 /* ---- Servidor (Google) o versión de prueba guardada en el dispositivo ---- */
 const live=typeof google!=='undefined'&&google.script&&google.script.run;
 const online=!live&&typeof window.claude!=='undefined'&&window.claude&&typeof window.claude.use==='function';
+const supa=!live&&!online&&!!(SUPA.url&&SUPA.key);
 let Online=null,RATES=[];
 const dbMsg=e=>{const c=e&&e.code;if(c==='invalid_argument')return 'No tenés permiso para guardar. Pedile a Julian que te invite como editora.';if(c==='quota_exceeded')return 'Se llenó el espacio de la base de datos.';if(c==='revoked'||c==='not_granted')return 'Se perdió la conexión. Cerrá y volvé a abrir la app.';return (e&&e.message)||String(e||'No se pudo guardar. Probá de nuevo.')};
 const call=(fn,...a)=>new Promise((ok,ko)=>{
   if(live){google.script.run.withSuccessHandler(ok).withFailureHandler(e=>{const m=e&&e.message||String(e);if(/PIN_INVALIDO/.test(m)){askPin(!!store.get(PINKEY));ko('PIN')}else ko(m)}).api(store.get(PINKEY)||'',fn,a);return}
+  if(supa){Supa[fn](...a).then(ok,e=>{const m=String(e&&e.message||e);if(m==='PIN_INVALIDO'){askPin(!!store.get(PINKEY));ko('PIN')}else ko(m==='BLOQUEADO'?'Demasiados intentos con un PIN equivocado. Esperá 15 minutos.':m)});return}
   if(online){if(!Online){ko('Todavía no hay conexión con los datos. Esperá unos segundos.');return}Online[fn](...a).then(ok,e=>ko(dbMsg(e)));return}
   setTimeout(()=>{try{ok(Demo[fn](...a))}catch(e){ko(e.message)}},200);
 });
 const num=v=>{const n=Number(v);return isFinite(n)?n:0};
 const str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
 const okDate=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v);
-const normE=(id,d)=>({id,fecha:okDate(d.fecha)?d.fecha:'1970-01-01',monto:num(d.monto),categoria:str(d.categoria,40)||'Otros',descripcion:str(d.descripcion,200),dolar:num(d.dolar),fechaDolar:okDate(d.fechaDolar)?d.fechaDolar:'',totalUsd:num(d.totalUsd),tiaUsd:num(d.tiaUsd)});
-const normP=(id,d)=>({id,fecha:okDate(d.fecha)?d.fecha:'1970-01-01',usd:num(d.usd),nota:str(d.nota,200)});
+const normE=(id,d)=>({id:id||String(d.id||''),fecha:okDate(d.fecha)?d.fecha:'1970-01-01',monto:num(d.monto),categoria:str(d.categoria,40)||'Otros',descripcion:str(d.descripcion,200),dolar:num(d.dolar),fechaDolar:okDate(d.fechaDolar)?d.fechaDolar:'',totalUsd:num(d.totalUsd),tiaUsd:num(d.tiaUsd)});
+const normP=(id,d)=>({id:id||String(d.id||''),fecha:okDate(d.fecha)?d.fecha:'1970-01-01',usd:num(d.usd),nota:str(d.nota,200)});
 const rateFor=f=>{let b=null;for(const r of RATES)if(r.fecha<=f&&(!b||r.fecha>b.fecha))b=r;return b};
 function makeOnline(db){
   const exp=(e,id)=>{const m=Math.round(num(e.monto)*100)/100,d=num(e.dolar);if(!(m>0))throw {message:'El monto tiene que ser mayor a cero.'};if(!(d>0))throw {message:'Falta el valor del dólar.'};if(!okDate(e.fecha))throw {message:'Fecha inválida.'};
@@ -402,6 +411,31 @@ function makeOnline(db){
     updatePayment:async p=>{const r=pay(p,p.id);await db.doc('pagos/'+p.id).set(body(r));return r},
     deletePayment:async id=>{await db.doc('pagos/'+id).delete();return true}}
 }
+/* ---- Dólar oficial BNA desde el navegador (versión Supabase) ---- */
+const getJson=async(url,ms=8000)=>{const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{signal:c.signal,headers:{Accept:'application/json'}});return r.ok?await r.json():null}catch(e){return null}finally{clearTimeout(t)}};
+async function rateWeb(f){
+  const hoy=iso(new Date());f=f>hoy?hoy:f;
+  const k='gastos-bobe-dolar-'+f,c=store.get(k);if(c&&c.compra>0&&f<hoy)return c;
+  if(f===hoy){const j=await getJson('https://dolarapi.com/v1/dolares/oficial');if(j&&num(j.compra)>0)return{compra:num(j.compra),venta:num(j.venta),fecha:hoy}}
+  let d=f;for(let i=0;i<10;i++){const j=await getJson('https://api.argentinadatos.com/v1/cotizaciones/dolares/oficial/'+d.replace(/-/g,'/'));
+    if(j&&num(j.compra)>0){const r={compra:num(j.compra),venta:num(j.venta),fecha:okDate(j.fecha)?j.fecha:d};if(f<hoy)store.set(k,r);return r}d=addDays(d,-1)}
+  throw {message:'No pude traer el dólar'};
+}
+const Supa=(()=>{
+  const rpc=async(fn,body)=>{let r;try{r=await fetch(SUPA.url.replace(/\/$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPA.key,Authorization:'Bearer '+SUPA.key},body:JSON.stringify({p_pin:store.get(PINKEY)||'',...body})})}catch(e){throw {message:'Sin conexión. Revisá internet y probá de nuevo.'}}
+    const j=await r.json().catch(()=>null);if(!r.ok)throw {message:(j&&j.message)||'Error del servidor ('+r.status+')'};if(j&&j.error)throw {message:j.error};return j};
+  return{
+    bootstrap:async()=>{const j=await rpc('app_datos',{});let dh=null;try{dh=await rateWeb(iso(new Date()))}catch(e){}
+      return{gastos:(j.gastos||[]).map(g=>normE(String(g.id),g)),pagos:(j.pagos||[]).map(p=>normP(String(p.id),p)),dolarHoy:dh,hoy:iso(new Date()),planilla:''}},
+    getRate:f=>rateWeb(f),
+    addExpense:async e=>normE('',await rpc('app_guardar_gasto',{g:{...e,id:''}})),
+    updateExpense:async e=>normE('',await rpc('app_guardar_gasto',{g:e})),
+    deleteExpense:async id=>rpc('app_borrar_gasto',{p_id:id}),
+    addPayment:async p=>normP('',await rpc('app_guardar_pago',{p:{...p,id:''}})),
+    updatePayment:async p=>normP('',await rpc('app_guardar_pago',{p})),
+    deletePayment:async id=>rpc('app_borrar_pago',{p_id:id})}
+})();
+
 const Demo=(()=>{
   const KEY='gastos-abuela-prueba-v2',PKEY='gastos-abuela-prueba-pagos-v2';
   const hoy=iso(new Date());
@@ -450,7 +484,7 @@ const sgn=d=>d===null?'—':(d>0?'+':'')+d+'%';
 
 function render(){
   $('rateTxt').textContent=rateHoy?'Dólar '+(!rateHoy.fecha||rateHoy.fecha>=today?'hoy ':'')+ars(rateHoy.compra):(online?'Dólar sin datos':'Actualizar');
-  $('foot').innerHTML=planilla?`Todo queda guardado en <a href="${esc(planilla)}" target="_blank" rel="noopener">esta planilla de Google</a>.`:online?'Los datos se guardan online y se ven al instante en el celular de los dos.':'';$('foot').insertAdjacentHTML('beforeend','<br>Versión '+VERSION);
+  $('foot').innerHTML=planilla?`Todo queda guardado en <a href="${esc(planilla)}" target="_blank" rel="noopener">esta planilla de Google</a>.`:(online||supa)?'Los datos se guardan online y se ven en el celular de los dos.':'';$('foot').insertAdjacentHTML('beforeend','<br>Versión '+VERSION);
   if(view==='inicio')renderHome();else if(view==='hist')renderHist();else renderMetrics();
 }
 
@@ -561,7 +595,7 @@ const fmtIn=n=>Number(n).toLocaleString('es-AR',{maximumFractionDigits:2});
 function drawDates(box,input){const f=input.value;box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',f===addDays(today,-b.dataset.d)))}
 function openSheet(id){$(id).classList.add('open');$(id).scrollTop=0;document.body.style.overflow='hidden'}
 function closeSheets(){document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('open'));document.body.style.overflow=''}
-const cacheNow=()=>{if(live)store.set(CACHE,{gastos:G,pagos:P,dolarHoy:rateHoy,hoy:today,planilla})};
+const cacheNow=()=>{if(live||supa)store.set(CACHE,{gastos:G,pagos:P,dolarHoy:rateHoy,hoy:today,planilla})};
 function ask(title,text,fn){$('cfTitle').textContent=title;$('cfText').textContent=text;onConfirm=fn;$('confirm').classList.add('on')}
 
 /* ---- Gasto ---- */
@@ -659,7 +693,7 @@ function apply(d){G=d.gastos||[];P=d.pagos||[];if(d.hoy)today=d.hoy;rateHoy=d.do
 async function refresh(quiet){
   if(online){if(Online){rateHoy=rateFor(today);render();if(!quiet)toast('Todo al día: se actualiza solo')}return}
   if(loading)return;loading=true;$('rateChip').classList.add('busy');
-  try{const d=await call('bootstrap');apply(d);if(live)store.set(CACHE,d);if(!quiet)toast('Datos actualizados')}
+  try{const d=await call('bootstrap');apply(d);if(live||supa)store.set(CACHE,d);if(!quiet)toast('Datos actualizados')}
   catch(e){if(e==='PIN')return;if(!G.length)$('list').innerHTML=`<div class="empty"><b>No se pudo cargar</b>${esc(e)}<br><br>Revisá la conexión y tocá el dólar de arriba para reintentar.</div>`;else toast('Sin conexión: muestro lo último guardado')}
   finally{loading=false;$('rateChip').classList.remove('busy')}
 }
@@ -697,10 +731,11 @@ $('cfNo').onclick=()=>$('confirm').classList.remove('on');
 $('cfYes').onclick=()=>{$('confirm').classList.remove('on');if(onConfirm)onConfirm()};
 $('tAct').onclick=()=>{$('toast').classList.remove('on');if(tfn)tfn()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('confirm').classList.contains('on'))$('confirm').classList.remove('on');else closeSheets()}});
+setInterval(()=>{if(supa&&document.visibilityState==='visible'&&!document.querySelector('.sheet.open'))refresh(true)},60000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!document.querySelector('.sheet.open'))refresh(true)});
 
 /* ---- Inicio ---- */
-$('demo').hidden=!!(live||online);
+$('demo').hidden=!!(live||online||supa);
 if(online){
   (async()=>{
     let db=null;try{db=await window.claude.use('db')}catch(e){db=null}
@@ -715,7 +750,7 @@ if(online){
     db.collection('rates').onSnapshot(s=>{RATES=s.docs.map(d=>{const x=d.data()||{};return{fecha:okDate(x.fecha)?x.fecha:d.id,compra:num(x.compra),venta:num(x.venta)}}).filter(r=>r.compra>0&&okDate(r.fecha));rateHoy=rateFor(today);$('rateTxt').textContent=rateHoy?'Dólar '+(rateHoy.fecha===today?'hoy ':'')+ars(rateHoy.compra):'Dólar sin datos'},fail);
   })();
 }else{
-  const cached=live&&store.get(CACHE);
+  const cached=(live||supa)&&store.get(CACHE);
   if(cached&&Array.isArray(cached.gastos))apply(cached);
   refresh(true);
 }

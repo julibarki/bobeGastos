@@ -1,5 +1,16 @@
 # Cambios
 
+## 2.0.0 (14/12/2026)
+
+- **Versión publicada en GitHub Pages con Supabase.** Tu mamá entra con un link y un PIN, sin cuenta.
+- Base de datos en `supabase/schema.sql`:
+  - las tablas están cerradas y solo se accede por funciones que controlan el PIN contra un hash;
+  - se bloquea después de 20 intentos equivocados.
+- El dólar oficial compra BNA lo busca el navegador: el de hoy en dolarapi.com y el de días anteriores en argentinadatos.com, con caché.
+- La app es instalable en Android: tiene `manifest.webmanifest` e íconos.
+- La app pasó a `index.html`, en la raíz del repositorio.
+- Se agregó una prueba con un Supabase falso.
+
 ## 1.1.0 (14/12/2026)
 
 - La versión de Google ahora pide un **PIN**, que se elige en `Code.gs`. Así tu mamá entra solo con el link y el PIN, sin cuenta.

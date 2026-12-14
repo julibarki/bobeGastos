@@ -8,7 +8,7 @@ Se hace una sola vez y lleva unos 10 minutos, desde la computadora.
 2. Arriba a la izquierda, cambiale el nombre a **Gastos de la Bobe**.
 3. En `Código.gs`, borrá todo y pegá el contenido de [`apps-script/Code.gs`](../apps-script/Code.gs).
 4. **Elegí el PIN:** en la línea `var PIN = '';`, escribí uno entre las comillas, por ejemplo `var PIN = '4821';`.
-5. Tocá el **+** al lado de "Archivos" → **HTML**, y ponele de nombre `index`. Borrá lo que trae y pegá el contenido de [`app/index.html`](../app/index.html).
+5. Tocá el **+** al lado de "Archivos" → **HTML**, y ponele de nombre `index`. Borrá lo que trae y pegá el contenido de [`index.html`](../index.html).
 6. Guardá (Ctrl+S).
 
 ## 2. Autorizar y crear la planilla
@@ -28,7 +28,7 @@ Se hace una sola vez y lleva unos 10 minutos, desde la computadora.
 3. Después **⋮** → **Agregar a la pantalla principal**. Vos hacé lo mismo en el tuyo.
 
 ## Actualizar a una versión nueva
-1. Pegá el `Code.gs` y el `app/index.html` nuevos en sus archivos. Acordate de volver a poner tu PIN en `var PIN`.
+1. Pegá el `Code.gs` y el `index.html` nuevos en sus archivos. Acordate de volver a poner tu PIN en `var PIN`.
 2. **Implementar** → **Administrar implementaciones** → lápiz → Versión: **Nueva versión** → **Implementar**.
 
 El link sigue siendo el mismo.

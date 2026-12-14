@@ -1,5 +1,14 @@
 # Cambios
 
+## 2.1.1 (14/12/2026)
+
+Solo cambios visuales, pensados para la letra grande de Android:
+
+- Inicio: el detalle de cada gasto se lee en hasta 2 líneas y el "te debe" baja de renglón si no entra. El dólar de cada gasto se ve al abrirlo.
+- Métricas: los botones del gráfico dicen Pesos / Dólares / Su mitad y ya no se pisan; los meses van con su inicial.
+- "Cuentas con tu hermana" acomoda los números en dos filas si no entran.
+- El dólar del encabezado ya no se sale del borde.
+
 ## 2.1.0 (14/12/2026)
 
 - En Historial y Métricas el botón para cargar gasto es redondo y va a la derecha, así no tapa el contenido.

@@ -1,5 +1,11 @@
 # Cambios
 
+## 2.3.1 (15/12/2026)
+
+- Inicio vuelve a ser como en la 2.2.1: "Cargar gasto" grande en el encabezado y el "+" redondo al bajar.
+- **En los formularios de gasto y de pago, el botón "Guardar" queda fijo abajo** y siempre se ve, sin scrollear. Funciona en celular y en compu.
+- Arreglo: en compus de menos de 1500 px los formularios no se abrían como ventana centrada.
+
 ## 2.3.0 (15/12/2026)
 
 - **"Cargar gasto" siempre a la vista.** En el celular es un botón naranja fijo abajo, arriba del menú, en todas las pantallas. En la compu va primero en el menú de la izquierda. Ya no hace falta scrollear para encontrarlo.

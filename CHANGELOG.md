@@ -1,5 +1,9 @@
 # Cambios
 
+## 2.4.1 (15/12/2026)
+
+- La categoría Préstamo pasa a llamarse **Ayuda** y tiene ícono de alcancía. Si se cargó algo como Préstamo, se sigue viendo.
+
 ## 2.4.0 (15/12/2026)
 
 - Nueva categoría **Préstamo**, para cuando le prestás plata a la Bobe porque no llega a fin de mes. Se divide 50/50 como cualquier gasto.

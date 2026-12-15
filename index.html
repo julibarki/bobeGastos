@@ -419,7 +419,7 @@ nav button[aria-current=true] svg{background:#e2efe9;border-radius:99px;padding:
 
 <script>
 {
-const VERSION='2.4.1';
+const VERSION='2.4.2';
 /* Conexión a Supabase (versión publicada en GitHub Pages). La clave "anon/publishable" es pública por diseño:
    las tablas están cerradas y todo pasa por funciones que piden el PIN (ver supabase/schema.sql). */
 const SUPA={url:'https://dfqescxcedqpmhhablql.supabase.co',key:'sb_publishable_bPhU9JeEWhUi9fIzOpTGFg_yajYGzHO'};
@@ -432,13 +432,13 @@ const IC={
   key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/>',
   car:'<path d="M5 16V11l2-5h10l2 5v5M5 16h14M5 16v2M19 16v2"/><circle cx="8" cy="13.5" r=".8"/><circle cx="16" cy="13.5" r=".8"/>',
   shirt:'<path d="M8 3l-5 3 2 4 3-1v12h8V9l3 1 2-4-5-3a4 4 0 0 1-8 0z"/>',
-  piggy:'<path d="M19 11c0-3.3-3.1-5.5-7-5.5S4.5 7.7 4.5 11c0 1.7.8 3.1 2 4.1V19h3v-2h5v2h3v-3.6c.8-.6 1.3-1.3 1.6-2.2H21v-3.4h-1.4c-.2-.3-.4-.6-.6-.8z"/><path d="M10 5.6V4h4v1.6"/><circle cx="15.8" cy="10.2" r=".7" fill="currentColor"/>',
+  money:'<rect x="2" y="5.5" width="20" height="13" rx="2.5"/><path d="M14.3 9.6c-.4-.7-1.2-1.1-2.3-1.1-1.3 0-2.2.7-2.2 1.6 0 2.1 4.5 1.1 4.5 3.3 0 .9-.9 1.6-2.3 1.6-1.1 0-1.9-.4-2.3-1.1M12 7.3v1.2M12 15.3v1.4"/>',
   dots:'<circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/>',
   pay:'<path d="M20 6L9 17l-5-5"/>'};
 const CATS=[
   {n:'Supermercado',c:'#2e8b57',i:'cart'},{n:'Farmacia',c:'#e05a47',i:'pill'},{n:'Médico',c:'#3a6fd8',i:'med'},
   {n:'Cuidadora',c:'#8e5bd1',i:'care',old:1},{n:'Alquiler',c:'#00897b',i:'key'},{n:'Servicios',c:'#e0a100',i:'bolt'},
-  {n:'Transporte',c:'#5d6d68',i:'car'},{n:'Ropa',c:'#d0548d',i:'shirt'},{n:'Ayuda',c:'#b8860b',i:'piggy'},{n:'Préstamo',c:'#b8860b',i:'piggy',old:1},{n:'Otros',c:'#7a8a85',i:'dots'}];
+  {n:'Transporte',c:'#5d6d68',i:'car'},{n:'Ropa',c:'#d0548d',i:'shirt'},{n:'Ayuda',c:'#b8860b',i:'money'},{n:'Otros',c:'#7a8a85',i:'dots'}];
 const cat=n=>CATS.find(c=>c.n===n)||{n,c:'#7a8a85',i:'dots'};
 const svgI=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
 const icon=n=>{const c=cat(n);return `<span class="dot" style="background:${c.c}">${svgI(c.i)}</span>`};
@@ -476,7 +476,7 @@ const call=(fn,...a)=>new Promise((ok,ko)=>{
 const num=v=>{const n=Number(v);return isFinite(n)?n:0};
 const str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
 const okDate=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v);
-const normE=(id,d)=>({id:id||String(d.id||''),fecha:okDate(d.fecha)?d.fecha:'1970-01-01',monto:num(d.monto),categoria:str(d.categoria,40)||'Otros',descripcion:str(d.descripcion,200),dolar:num(d.dolar),fechaDolar:okDate(d.fechaDolar)?d.fechaDolar:'',totalUsd:num(d.totalUsd),tiaUsd:num(d.tiaUsd)});
+const normE=(id,d)=>({id:id||String(d.id||''),fecha:okDate(d.fecha)?d.fecha:'1970-01-01',monto:num(d.monto),categoria:({'Préstamo':'Ayuda'})[str(d.categoria,40)]||str(d.categoria,40)||'Otros',descripcion:str(d.descripcion,200),dolar:num(d.dolar),fechaDolar:okDate(d.fechaDolar)?d.fechaDolar:'',totalUsd:num(d.totalUsd),tiaUsd:num(d.tiaUsd)});
 const normP=(id,d)=>({id:id||String(d.id||''),fecha:okDate(d.fecha)?d.fecha:'1970-01-01',usd:num(d.usd),nota:str(d.nota,200)});
 const rateFor=f=>{let b=null;for(const r of RATES)if(r.fecha<=f&&(!b||r.fecha>b.fecha))b=r;return b};
 function makeOnline(db){
@@ -778,7 +778,7 @@ $('pinForm').onsubmit=e=>{e.preventDefault();const v=$('pinIn').value.trim();if(
 
 /* ---- Cargar datos ---- */
 let loading=false;
-function apply(d){G=d.gastos||[];P=d.pagos||[];if(d.hoy)today=d.hoy;rateHoy=d.dolarHoy||rateHoy;planilla=d.planilla||'';render()}
+function apply(d){G=(d.gastos||[]).map(g=>g.categoria==='Préstamo'?{...g,categoria:'Ayuda'}:g);P=d.pagos||[];if(d.hoy)today=d.hoy;rateHoy=d.dolarHoy||rateHoy;planilla=d.planilla||'';render()}
 async function refresh(quiet){
   if(online){if(Online){rateHoy=rateFor(today);render();if(!quiet)toast('Todo al día: se actualiza solo')}return}
   if(loading)return;loading=true;$('rateChip').classList.add('busy');

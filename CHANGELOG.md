@@ -1,5 +1,10 @@
 # Cambios
 
+## 2.4.2 (15/12/2026)
+
+- Se sacó la categoría Préstamo. Lo que estaba cargado como Préstamo se muestra como **Ayuda**, y al editarlo se guarda así.
+- Ayuda ahora tiene ícono de billete con "$", que se entiende mejor que la alcancía.
+
 ## 2.4.1 (15/12/2026)
 
 - La categoría Préstamo pasa a llamarse **Ayuda** y tiene ícono de alcancía. Si se cargó algo como Préstamo, se sigue viendo.

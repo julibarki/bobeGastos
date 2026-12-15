@@ -1,5 +1,9 @@
 # Cambios
 
+## 2.4.0 (15/12/2026)
+
+- Nueva categoría **Préstamo**, para cuando le prestás plata a la Bobe porque no llega a fin de mes. Se divide 50/50 como cualquier gasto.
+
 ## 2.3.1 (15/12/2026)
 
 - Inicio vuelve a ser como en la 2.2.1: "Cargar gasto" grande en el encabezado y el "+" redondo al bajar.

@@ -19,7 +19,7 @@ h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
 :focus-visible{outline:3px solid var(--coral);outline-offset:2px}
-.app{max-width:560px;margin:0 auto;min-height:100vh;padding-bottom:170px}
+.app{max-width:560px;margin:0 auto;min-height:100vh;padding-bottom:180px}
 [hidden]{display:none!important}
 
 /* Encabezado */
@@ -104,11 +104,8 @@ button{cursor:pointer;border:0;background:none}
 /* Botón cargar + navegación */
 .fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(80px + env(safe-area-inset-bottom));min-height:60px;padding:0 28px;border-radius:99px;background:var(--coral);color:#fff;font:700 18px "Inter Tight";display:flex;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(255,111,89,.45);z-index:5;white-space:nowrap}
 .fab svg{width:24px;height:24px;flex:none}
-.fab{left:auto;right:16px;transform:none;width:60px;padding:0;justify-content:center}
-.fab span{display:none}
-body[data-v=inicio][data-hb] .fab{display:none}
-@media(min-width:600px) and (max-width:899px){.fab{right:calc(50% - 264px)}}
-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:4}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:center;padding:10px 0 env(safe-area-inset-bottom);z-index:4;box-shadow:0 -6px 20px rgba(0,0,0,.05)}
+nav .fab{position:static;transform:none;flex:1 1 100%;max-width:536px;margin:0 12px 2px;min-height:56px;height:56px;padding:0 20px;flex-direction:row;justify-content:center;color:#fff;font:700 18px "Inter Tight";box-shadow:0 6px 16px rgba(255,111,89,.35)}
 nav button{flex:1;max-width:190px;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;color:var(--mut)}
 nav button svg{width:24px;height:24px}
 nav button[aria-current=true]{color:var(--g);font-weight:600}
@@ -207,7 +204,7 @@ nav button[aria-current=true] svg{background:#e2efe9;border-radius:99px;padding:
 .err{color:#c0392b;font-size:14px;margin-top:8px;min-height:20px}
 
 /* Avisos */
-.toast{position:fixed;left:50%;bottom:calc(156px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#10201c;color:#fff;border-radius:14px;padding:10px 16px;display:none;align-items:center;gap:14px;z-index:20;max-width:calc(100% - 32px);font-size:15px;white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#10201c;color:#fff;border-radius:14px;padding:10px 16px;display:none;align-items:center;gap:14px;z-index:20;max-width:calc(100% - 32px);font-size:15px;white-space:nowrap}
 .toast.on{display:flex}
 .toast button{color:var(--lime);font-weight:700;min-height:40px}
 .confirm{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:30}
@@ -228,7 +225,7 @@ nav button[aria-current=true] svg{background:#e2efe9;border-radius:99px;padding:
 /* Compu: menú al costado y contenido en columnas */
 @media(min-width:900px){
   body{background:var(--bg)}
-  nav{top:0;bottom:0;right:auto;width:232px;flex-direction:column;justify-content:flex-start;gap:4px;padding:24px 14px;border-top:0;border-right:1px solid var(--line)}
+  nav{top:0;bottom:0;right:auto;width:232px;flex-direction:column;flex-wrap:nowrap;box-shadow:none;justify-content:flex-start;gap:4px;padding:24px 14px;border-top:0;border-right:1px solid var(--line)}
   nav::before{content:"Gastos de la Bobe";font:800 20px "Inter Tight";color:var(--g);padding:4px 12px 20px}
   nav button{flex:none;max-width:none;min-height:48px;flex-direction:row;justify-content:flex-start;gap:12px;padding:0 12px;border-radius:12px;font-size:15px}
   nav button:hover{background:var(--soft)}
@@ -266,16 +263,15 @@ nav button[aria-current=true] svg{background:#e2efe9;border-radius:99px;padding:
   #metBody>.card.ccat{grid-column:2;grid-row:span 3}
   .kpis{grid-template-columns:repeat(3,1fr)}
   .cols{height:260px}
-}
-@media(min-width:1500px){
-  .kpis{grid-template-columns:repeat(6,1fr)}
-  #homeHead{grid-template-columns:minmax(0,1fr) 460px}
-  .fab{right:36px;bottom:32px;width:auto;padding:0 28px}
-  .fab span{display:inline}
+  nav .fab{flex:none;margin:0 0 18px;max-width:none;height:54px;min-height:54px;border-radius:14px}
   .sheet{background:rgba(16,32,28,.45)}
   .sheet .in{background:var(--bg);border-radius:24px;margin:40px auto;padding:20px 24px 28px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
   .toast{bottom:32px;left:calc(50% + 116px)}
   .foot{text-align:left;padding-left:0}
+}
+@media(min-width:1500px){
+  .kpis{grid-template-columns:repeat(6,1fr)}
+  #homeHead{grid-template-columns:minmax(0,1fr) 460px}
 }
 </style>
 </head>
@@ -295,7 +291,6 @@ nav button[aria-current=true] svg{background:#e2efe9;border-radius:99px;padding:
         <div class="sub" id="owedSub">Cargando…</div>
       </div>
       <div class="acts">
-        <button class="btn big" id="add2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Cargar gasto</button>
         <button class="btn o" id="addPay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Registrar pago</button>
         <a class="btn o" id="share" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.300-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Mandar resumen</a>
       </div>
@@ -353,8 +348,8 @@ nav button[aria-current=true] svg{background:#e2efe9;border-radius:99px;padding:
   <div class="foot" id="foot"></div>
 </div>
 
-<button class="fab" id="add" aria-label="Cargar gasto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>Cargar gasto</span></button>
 <nav>
+  <button class="fab" id="add" aria-label="Cargar gasto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>Cargar gasto</span></button>
   <button id="tInicio" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</button>
   <button id="tHist" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Historial</button>
   <button id="tMet" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Métricas</button>
@@ -416,7 +411,7 @@ nav button[aria-current=true] svg{background:#e2efe9;border-radius:99px;padding:
 
 <script>
 {
-const VERSION='2.2.1';
+const VERSION='2.3.0';
 /* Conexión a Supabase (versión publicada en GitHub Pages). La clave "anon/publishable" es pública por diseño:
    las tablas están cerradas y todo pasa por funciones que piden el PIN (ver supabase/schema.sql). */
 const SUPA={url:'https://dfqescxcedqpmhhablql.supabase.co',key:'sb_publishable_bPhU9JeEWhUi9fIzOpTGFg_yajYGzHO'};
@@ -788,8 +783,7 @@ $('prev').onclick=()=>{cur=shiftMonth(cur,-1);render()};
 $('next').onclick=()=>{if(cur<ym(today)){cur=shiftMonth(cur,1);render()}};
 $('tInicio').onclick=()=>{if(view==='inicio')cur=ym(today);setView('inicio')};$('tHist').onclick=()=>setView('hist');$('tMet').onclick=()=>setView('met');
 $('rateChip').onclick=()=>refresh(false);
-$('add').onclick=$('add2').onclick=()=>openForm();
-if('IntersectionObserver'in window)new IntersectionObserver(([e])=>{if(e.isIntersecting)document.body.dataset.hb='';else delete document.body.dataset.hb}).observe($('add2'));$('addPay').onclick=()=>openPay();
+$('add').onclick=()=>openForm();$('addPay').onclick=()=>openPay();
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeSheets);
 const openItem=e=>{const b=e.target.closest('.item');if(!b)return;if(b.dataset.pid)openPay(P.find(p=>p.id===b.dataset.pid));else openForm(G.find(g=>g.id===b.dataset.id))};
 $('list').onclick=openItem;

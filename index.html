@@ -419,7 +419,7 @@ nav button[aria-current=true] svg{background:#e2efe9;border-radius:99px;padding:
 
 <script>
 {
-const VERSION='2.4.2';
+const VERSION='2.4.3';
 /* Conexión a Supabase (versión publicada en GitHub Pages). La clave "anon/publishable" es pública por diseño:
    las tablas están cerradas y todo pasa por funciones que piden el PIN (ver supabase/schema.sql). */
 const SUPA={url:'https://dfqescxcedqpmhhablql.supabase.co',key:'sb_publishable_bPhU9JeEWhUi9fIzOpTGFg_yajYGzHO'};
@@ -589,7 +589,7 @@ function renderHome(){
     (Pm.length?`<div class="cmp">Pagos recibidos este mes: <b class="down">${usd(sum(Pm,'usd'))}</b></div>`:'');
   const L=merged(M,Pm);
   $('list').innerHTML=L.length?groupByDay(L):`<div class="empty"><b>Sin gastos en ${esc(monthName(cur))}</b>Tocá “Cargar gasto” para sumar el primero.</div>`;
-  const msg=`*Gastos de la Bobe, ${monthName(cur)}*\n\n`+M.slice().sort((a,b)=>a.fecha.localeCompare(b.fecha)).map(g=>`• ${fdate(g.fecha).getDate()}/${fdate(g.fecha).getMonth()+1} ${g.categoria}${g.descripcion?' ('+g.descripcion+')':''}: ${ars(g.monto)} → ${usd(g.totalUsd)} (dólar ${ars(g.dolar)})`).join('\n')+
+  const msg=`*Gastos de la Bobe, ${monthName(cur)}*\n\n`+M.slice().sort((a,b)=>a.fecha.localeCompare(b.fecha)).map(g=>`• ${fdate(g.fecha).getDate()}/${fdate(g.fecha).getMonth()+1} ${g.categoria}${g.descripcion?' ('+g.descripcion+')':''}: ${ars(g.monto)} → ${usd(g.totalUsd)}`).join('\n')+
     `\n\nTotal del mes: ${ars(pesos)} = ${usd(tot)}\nTu parte del mes (la mitad): ${usd(tia)}`+(Pm.length?`\nPagos recibidos este mes: ${usd(sum(Pm,'usd'))}`:'')+`\n\n*Saldo pendiente total: ${usd(Math.max(0,o))}*`;
   $('share').href='https://wa.me/?text='+encodeURIComponent(msg);
   $('share').hidden=!M.length&&!(o>0.009);

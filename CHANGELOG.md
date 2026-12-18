@@ -1,5 +1,9 @@
 # Cambios
 
+## 2.4.3 (18/12/2026)
+
+- El resumen de WhatsApp ya no muestra el tipo de cambio de cada gasto. Sigue mostrando el monto en pesos y en dólares.
+
 ## 2.4.2 (15/12/2026)
 
 - Se sacó la categoría Préstamo. Lo que estaba cargado como Préstamo se muestra como **Ayuda**, y al editarlo se guarda así.
